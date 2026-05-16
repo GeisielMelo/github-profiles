@@ -1,82 +1,77 @@
+import { lazy, Suspense, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { StyledSection } from "../../styles/StyledCharts";
-import { useFetchData } from "../../hook/useFetchData";
-import Languages from "./Languages";
-import Topics from "./Topics";
-import Starred from "./Starred";
+import "chart.js/auto";
+import { useFetchData } from "../../hooks/useFetchData";
+import { githubApi } from "../../services/github";
+import type { GitHubRepo } from "../../types/github";
 import ChartsSkeleton from "./ChartsSkeleton";
 
-type Data = {
-  language: string;
-  topics: string[];
-  name: string;
-  stargazers_count: number;
-};
+const Languages = lazy(() => import("./Languages"));
+const Topics = lazy(() => import("./Topics"));
+const Starred = lazy(() => import("./Starred"));
 
-type StarredObject = {
-  name: string;
-  stars: number;
-};
-
-const Charts: React.FC = () => {
+const Charts = () => {
   const navigate = useNavigate();
-  const params = useParams();
-  const url: string = `https://api.github.com/users/${params.user}/repos`;
-  const { data, error, loading } = useFetchData<Data[]>(url);
+  const { user } = useParams<{ user: string }>();
+  const { data, error, loading } = useFetchData<GitHubRepo[]>(githubApi.repos(user ?? ""));
 
-  if (error) {
+  useEffect(() => {
+    if (!error) return;
     if (error.status === 404) navigate("/404");
     if (error.status === 403) navigate("/403");
-  }
+  }, [error, navigate]);
 
-  if (!data || !Array.isArray(data)) {
-    return;
+  if (loading || !data) {
+    return (
+      <section className="flex flex-col items-center justify-center bg-white">
+        <ChartsSkeleton />
+      </section>
+    );
   }
 
   const topics: string[] = [];
   const languages: string[] = [];
-  const starred: StarredObject[] = [];
+  const starred: { name: string; stars: number }[] = [];
 
-  data.forEach((element) => {
-    // Get Topics
-    element.topics.forEach((item) => topics.push(item));
-
-    // Get Languages
-    element.language ? languages.push(element.language) : languages.push("Other");
-
-    // Get Starred Projects
-    if (element.stargazers_count != 0) {
-      starred.push({
-        name: element.name,
-        stars: element.stargazers_count,
-      });
+  data.forEach((repo) => {
+    repo.topics.forEach((topic) => topics.push(topic));
+    languages.push(repo.language ?? "Other");
+    if (repo.stargazers_count !== 0) {
+      starred.push({ name: repo.name, stars: repo.stargazers_count });
     }
   });
 
   return (
-    <StyledSection>
-      {loading ? (
-        <ChartsSkeleton />
-      ) : (
-        <div className="charts">
-          <div className="top">
-            <div className="small">
-              <h1>Most Used Languages</h1>
+    <section className="flex flex-col items-center justify-center bg-white">
+      <div className="flex w-full max-w-[800px] flex-col items-center justify-center p-5">
+        <div className="flex w-full max-w-[700px] flex-wrap items-center justify-center gap-5">
+          <div className="w-full max-w-full rounded-lg bg-white p-5 shadow-[0_0_4px_2px_hsl(0_0%_0%/0.2)] md:max-w-[340px]">
+            <h2 className="mb-2.5 overflow-hidden text-center font-display text-lg font-bold tracking-tight text-ellipsis whitespace-nowrap">
+              Most Used Languages
+            </h2>
+            <Suspense fallback={<ChartsSkeleton />}>
               <Languages data={languages} />
-            </div>
-            <div className="small">
-              <h1>Star per Project</h1>
-              <Starred data={starred} />
-            </div>
+            </Suspense>
           </div>
-
-          <div className="large">
-            <h1>Most Used Topic</h1>
-            <Topics data={topics} />
+          <div className="w-full max-w-full rounded-lg bg-white p-5 shadow-[0_0_4px_2px_hsl(0_0%_0%/0.2)] md:max-w-[340px]">
+            <h2 className="mb-2.5 overflow-hidden text-center font-display text-lg font-bold tracking-tight text-ellipsis whitespace-nowrap">
+              Star per Project
+            </h2>
+            <Suspense fallback={<ChartsSkeleton />}>
+              <Starred data={starred} />
+            </Suspense>
           </div>
         </div>
-      )}
-    </StyledSection>
+        <div className="my-5 w-full max-w-[700px] rounded-lg bg-white p-2.5 shadow-[0_0_4px_2px_hsl(0_0%_0%/0.2)]">
+          <h2 className="mb-2.5 overflow-hidden text-center font-display text-lg font-bold tracking-tight text-ellipsis whitespace-nowrap">
+            Most Used Topic
+          </h2>
+          <Suspense fallback={<ChartsSkeleton />}>
+            <Topics data={topics} />
+          </Suspense>
+        </div>
+      </div>
+    </section>
   );
 };
 
