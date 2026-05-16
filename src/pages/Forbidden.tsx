@@ -16,8 +16,7 @@ const Forbidden = () => {
 
   const percentage = data
     ? Math.floor(
-        ((data.resources.core.limit - data.resources.core.remaining) /
-          data.resources.core.limit) *
+        ((data.resources.core.limit - data.resources.core.remaining) / data.resources.core.limit) *
           100,
       )
     : 0;

@@ -27,9 +27,7 @@ describe("Charts", () => {
 
     await waitFor(
       () =>
-        expect(
-          screen.getByRole("heading", { name: /most used languages/i }),
-        ).toBeInTheDocument(),
+        expect(screen.getByRole("heading", { name: /most used languages/i })).toBeInTheDocument(),
       { timeout: 3000 },
     );
   });

@@ -7,9 +7,7 @@ const Forbidden = lazy(() => import("./pages/Forbidden"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const withSuspense = (node: ReactNode) => (
-  <Suspense fallback={<div className="bg-bg h-dvh w-full" aria-hidden="true" />}>
-    {node}
-  </Suspense>
+  <Suspense fallback={<div className="bg-bg h-dvh w-full" aria-hidden="true" />}>{node}</Suspense>
 );
 
 const router = createBrowserRouter([

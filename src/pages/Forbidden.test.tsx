@@ -10,10 +10,9 @@ describe("Forbidden", () => {
 
   it("shows percentage from rate limit response", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
-      new Response(
-        JSON.stringify({ resources: { core: { limit: 60, remaining: 30 } } }),
-        { status: 200 },
-      ),
+      new Response(JSON.stringify({ resources: { core: { limit: 60, remaining: 30 } } }), {
+        status: 200,
+      }),
     );
 
     render(

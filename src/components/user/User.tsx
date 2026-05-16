@@ -96,15 +96,15 @@ const User = () => {
 
           <div className="my-5 flex w-full flex-wrap justify-center">
             <div className="bg-surface shadow-card mx-2.5 flex w-full max-w-[100px] flex-col items-center justify-center rounded-lg p-5 sm:max-w-[120px]">
-              <h2 className="text-fg mb-2.5 font-display text-base">{data.public_repos}</h2>
+              <h2 className="text-fg font-display mb-2.5 text-base">{data.public_repos}</h2>
               <p className="text-fg-muted font-sans text-sm">Repositories</p>
             </div>
             <div className="bg-surface shadow-card mx-2.5 flex w-full max-w-[100px] flex-col items-center justify-center rounded-lg p-5 sm:max-w-[120px]">
-              <h2 className="text-fg mb-2.5 font-display text-base">{data.followers}</h2>
+              <h2 className="text-fg font-display mb-2.5 text-base">{data.followers}</h2>
               <p className="text-fg-muted font-sans text-sm">Followers</p>
             </div>
             <div className="bg-surface shadow-card mx-2.5 flex w-full max-w-[100px] flex-col items-center justify-center rounded-lg p-5 sm:max-w-[120px]">
-              <h2 className="text-fg mb-2.5 font-display text-base">{data.following}</h2>
+              <h2 className="text-fg font-display mb-2.5 text-base">{data.following}</h2>
               <p className="text-fg-muted font-sans text-sm">Following</p>
             </div>
           </div>

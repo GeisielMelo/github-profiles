@@ -46,7 +46,7 @@ const Charts = () => {
       <div className="flex w-full max-w-[800px] flex-col items-center justify-center p-5">
         <div className="flex w-full max-w-[700px] flex-wrap items-center justify-center gap-5">
           <div className="w-full max-w-full rounded-lg bg-white p-5 shadow-[0_0_4px_2px_hsl(0_0%_0%/0.2)] md:max-w-[340px]">
-            <h2 className="mb-2.5 overflow-hidden text-center font-display text-lg font-bold tracking-tight text-ellipsis whitespace-nowrap">
+            <h2 className="font-display mb-2.5 overflow-hidden text-center text-lg font-bold tracking-tight text-ellipsis whitespace-nowrap">
               Most Used Languages
             </h2>
             <Suspense fallback={<ChartsSkeleton />}>
@@ -54,7 +54,7 @@ const Charts = () => {
             </Suspense>
           </div>
           <div className="w-full max-w-full rounded-lg bg-white p-5 shadow-[0_0_4px_2px_hsl(0_0%_0%/0.2)] md:max-w-[340px]">
-            <h2 className="mb-2.5 overflow-hidden text-center font-display text-lg font-bold tracking-tight text-ellipsis whitespace-nowrap">
+            <h2 className="font-display mb-2.5 overflow-hidden text-center text-lg font-bold tracking-tight text-ellipsis whitespace-nowrap">
               Star per Project
             </h2>
             <Suspense fallback={<ChartsSkeleton />}>
@@ -63,7 +63,7 @@ const Charts = () => {
           </div>
         </div>
         <div className="my-5 w-full max-w-[700px] rounded-lg bg-white p-2.5 shadow-[0_0_4px_2px_hsl(0_0%_0%/0.2)]">
-          <h2 className="mb-2.5 overflow-hidden text-center font-display text-lg font-bold tracking-tight text-ellipsis whitespace-nowrap">
+          <h2 className="font-display mb-2.5 overflow-hidden text-center text-lg font-bold tracking-tight text-ellipsis whitespace-nowrap">
             Most Used Topic
           </h2>
           <Suspense fallback={<ChartsSkeleton />}>
