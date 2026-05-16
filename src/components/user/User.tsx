@@ -1,125 +1,115 @@
+import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { useFetchData } from "../../hook/useFetchData";
-import { StyledSection, StyledProfile } from "../../styles/StyledUser";
+import { Briefcase, MapPin, CalendarDays, Twitter, AtSign, Building2 } from "lucide-react";
+import { useFetchData } from "../../hooks/useFetchData";
+import { githubApi } from "../../services/github";
+import type { GitHubUser } from "../../types/github";
 import { TimeFormatter } from "../../utils/TimeFormatter";
 import { UrlFormatter } from "../../utils/UrlFormatter";
 import UserSkeleton from "./UserSkeleton";
 
-import BusinessCenterIcon from "@mui/icons-material/BusinessCenter";
-import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
-import TwitterIcon from "@mui/icons-material/Twitter";
-import LocationOnIcon from "@mui/icons-material/LocationOn";
-import AlternateEmailIcon from "@mui/icons-material/AlternateEmail";
-import BusinessIcon from "@mui/icons-material/Business";
-
-type Data = {
-  login: string;
-  avatar_url: string;
-  html_url: string;
-  followers_url: string;
-  repos_url: string;
-  name: string;
-  company: string;
-  blog: string;
-  location: string;
-  email: string;
-  hireable: boolean;
-  bio: string;
-  twitter_username: string;
-  public_repos: number;
-  followers: number;
-  following: number;
-  created_at: string;
-};
-
-const User: React.FC = () => {
+const User = () => {
   const navigate = useNavigate();
-  const params = useParams();
-  const url: string = `https://api.github.com/users/${params.user}`;
-  const { data, error, loading } = useFetchData<Data>(url);
+  const { user } = useParams<{ user: string }>();
+  const { data, error, loading } = useFetchData<GitHubUser>(githubApi.user(user ?? ""));
 
-  if (error) {
+  useEffect(() => {
+    if (!error) return;
     if (error.status === 404) navigate("/404");
     if (error.status === 403) navigate("/403");
-  }
+  }, [error, navigate]);
 
   return (
-    <StyledSection id="#">
-      {loading ? (
+    <section id="top" className="flex h-dvh flex-col items-center justify-center px-4">
+      {loading || !data ? (
         <UserSkeleton />
       ) : (
-        <StyledProfile>
-          <div className="profile-image">
-            <img src={data?.avatar_url} alt="" />
+        <div className="flex w-full max-w-[500px] flex-col items-center justify-center">
+          <div className="border-accent mb-6 flex h-[150px] w-[150px] items-center justify-center rounded-full border-[0.5rem]">
+            <img
+              src={data.avatar_url}
+              alt={`${data.login}'s avatar`}
+              width="150"
+              height="150"
+              loading="eager"
+              fetchPriority="high"
+              className="h-full w-full rounded-full align-middle"
+            />
           </div>
-          <h1 className="profile-name">{data?.name}</h1>
-
+          <h1 className="text-fg mb-2.5 overflow-hidden font-sans text-[clamp(20px,8vw,2.5rem)] font-bold tracking-tight text-ellipsis whitespace-nowrap">
+            {data.name ?? data.login}
+          </h1>
           <a
-            className="profile-github"
-            href={data?.blog ? UrlFormatter(data.blog) : data?.html_url}
+            href={data.blog ? UrlFormatter(data.blog) : data.html_url}
             target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent font-sans first-letter:text-sm first-letter:uppercase"
           >
-            @{data?.login}
+            @{data.login}
           </a>
 
-          <ul>
-            {data?.company && (
-              <li>
-                <BusinessCenterIcon fontSize="small" />
-                {data?.company}
+          <ul className="flex flex-wrap justify-center font-sans text-sm">
+            {data.company && (
+              <li className="text-fg-muted flex items-center gap-1.5 p-2.5">
+                <Briefcase size={16} aria-hidden="true" />
+                {data.company}
               </li>
             )}
-            {data?.location && (
-              <li>
-                <LocationOnIcon fontSize="small" />
-                {data?.location}
+            {data.location && (
+              <li className="text-fg-muted flex items-center gap-1.5 p-2.5">
+                <MapPin size={16} aria-hidden="true" />
+                {data.location}
               </li>
             )}
-            {data?.created_at && (
-              <li>
-                <CalendarMonthIcon fontSize="small" />
-                Joined at {TimeFormatter(data?.created_at)}
+            {data.created_at && (
+              <li className="text-fg-muted flex items-center gap-1.5 p-2.5">
+                <CalendarDays size={16} aria-hidden="true" />
+                Joined at {TimeFormatter(data.created_at)}
               </li>
             )}
-            {data?.twitter_username && (
-              <li>
-                <TwitterIcon fontSize="small" />
-                {data?.twitter_username}
+            {data.twitter_username && (
+              <li className="text-fg-muted flex items-center gap-1.5 p-2.5">
+                <Twitter size={16} aria-hidden="true" />
+                {data.twitter_username}
               </li>
             )}
-            {data?.email && (
-              <li>
-                <AlternateEmailIcon fontSize="small" />
-                {data?.email}
+            {data.email && (
+              <li className="text-fg-muted flex items-center gap-1.5 p-2.5">
+                <AtSign size={16} aria-hidden="true" />
+                {data.email}
               </li>
             )}
-            {data?.hireable && (
-              <li>
-                <BusinessIcon fontSize="small" />
+            {data.hireable && (
+              <li className="text-fg-muted flex items-center gap-1.5 p-2.5">
+                <Building2 size={16} aria-hidden="true" />
                 Open To Work!
               </li>
             )}
           </ul>
 
-          <p className="profile-bio">{data?.bio}</p>
+          {data.bio && (
+            <p className="text-fg-muted w-full max-w-[500px] p-2.5 text-center font-sans text-sm break-words">
+              {data.bio}
+            </p>
+          )}
 
-          <div className="profile-social">
-            <div>
-              <h1>{data?.public_repos || "0"}</h1>
-              <p>Repositories</p>
+          <div className="my-5 flex w-full flex-wrap justify-center">
+            <div className="bg-surface shadow-card mx-2.5 flex w-full max-w-[100px] flex-col items-center justify-center rounded-lg p-5 sm:max-w-[120px]">
+              <h2 className="text-fg mb-2.5 font-display text-base">{data.public_repos}</h2>
+              <p className="text-fg-muted font-sans text-sm">Repositories</p>
             </div>
-            <div>
-              <h1>{data?.followers || "0"}</h1>
-              <p>Followers</p>
+            <div className="bg-surface shadow-card mx-2.5 flex w-full max-w-[100px] flex-col items-center justify-center rounded-lg p-5 sm:max-w-[120px]">
+              <h2 className="text-fg mb-2.5 font-display text-base">{data.followers}</h2>
+              <p className="text-fg-muted font-sans text-sm">Followers</p>
             </div>
-            <div>
-              <h1>{data?.following || "0"}</h1>
-              <p>Following</p>
+            <div className="bg-surface shadow-card mx-2.5 flex w-full max-w-[100px] flex-col items-center justify-center rounded-lg p-5 sm:max-w-[120px]">
+              <h2 className="text-fg mb-2.5 font-display text-base">{data.following}</h2>
+              <p className="text-fg-muted font-sans text-sm">Following</p>
             </div>
           </div>
-        </StyledProfile>
+        </div>
       )}
-    </StyledSection>
+    </section>
   );
 };
 
