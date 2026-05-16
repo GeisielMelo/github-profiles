@@ -1,45 +1,57 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { StyledSection } from "../styles/StyledHome";
-import SearchIcon from "@mui/icons-material/Search";
+import { Search } from "lucide-react";
 import Footer from "../components/footer/Footer";
 
-const Home: React.FC = () => {
+const Home = () => {
   const navigate = useNavigate();
-  const [user, setUser] = useState<string>("");
+  const [user, setUser] = useState("");
 
-  const handleSubmit = () => {
-    navigate(`/${user}`);
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key == "Enter") {
-      handleSubmit();
-    }
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const trimmed = user.trim();
+    if (trimmed) navigate(`/${trimmed}`);
   };
 
   return (
     <>
-      <StyledSection>
-        <div className="search">
-          <div className="git-logo">
-            <img src="/github.svg" alt="GitHub Logo" />
+      <section className="flex h-[calc(100dvh-50px)] flex-col items-center justify-center">
+        <div className="flex w-full max-w-[500px] flex-col items-center p-8">
+          <div className="w-full max-w-[clamp(100px,10vw,200px)]">
+            <img
+              src="/github.svg"
+              alt="GitHub Logo"
+              width="200"
+              height="200"
+              className="w-full"
+            />
           </div>
-          <h1>Find Your Profile</h1>
-          <div>
+          <h1 className="text-fg my-8 text-center font-sans text-[clamp(20px,8vw,2.5rem)] font-medium">
+            Find Your Profile
+          </h1>
+          <form onSubmit={handleSubmit} className="flex w-full" role="search">
+            <label htmlFor="github-username" className="sr-only">
+              Github username
+            </label>
             <input
+              id="github-username"
               type="text"
               value={user}
-              onChange={(e) => setUser(e.target.value)}
-              onKeyDown={handleKeyDown}
+              onChange={(event) => setUser(event.target.value)}
               placeholder="Github Username"
+              autoComplete="off"
+              className="bg-input text-accent-soft w-full rounded-l p-4 text-center font-sans text-lg font-normal focus:outline-none"
             />
-            <button onClick={() => handleSubmit()}>
-              <SearchIcon />
+            <button
+              type="submit"
+              aria-label="Search"
+              className="bg-input text-fg rounded-r px-4"
+            >
+              <Search size={20} aria-hidden="true" />
             </button>
-          </div>
+          </form>
         </div>
-      </StyledSection>
+      </section>
       <Footer />
     </>
   );
