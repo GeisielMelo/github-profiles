@@ -26,10 +26,17 @@
 
 ## Tech Stack
 
-- React
-- TypeScript
-- Styled Components
-- HTML, CSS, JS
+- React 19
+- TypeScript 6
+- Vite 8
+- Tailwind CSS v4 (`@tailwindcss/vite`)
+- React Router v7 (lazy routes)
+- Chart.js + react-chartjs-2 (code-split)
+- lucide-react (icons)
+- Self-hosted fonts via `@fontsource`
+- Vitest + Testing Library + jsdom
+- ESLint v10 (flat config) + `eslint-plugin-jsx-a11y`
+- Prettier with `prettier-plugin-tailwindcss`
 
 ## License
 
