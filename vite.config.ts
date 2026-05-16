@@ -9,9 +9,9 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       output: {
-        manualChunks: {
-          charts: ["chart.js", "react-chartjs-2"],
-          router: ["react-router-dom"],
+        manualChunks: (id) => {
+          if (id.includes("chart.js") || id.includes("react-chartjs-2")) return "charts";
+          if (id.includes("react-router")) return "router";
         },
       },
     },
