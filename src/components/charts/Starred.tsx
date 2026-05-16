@@ -1,30 +1,23 @@
-import React from "react";
 import { Pie } from "react-chartjs-2";
-import "chart.js/auto";
 
 type StarredObject = {
   name: string;
   stars: number;
 };
 
-type ProjectsData = {
+type StarredProps = {
   data: StarredObject[];
 };
 
-const Starred: React.FC<ProjectsData> = ({ data }) => {
-  return (
+const Starred = ({ data }: StarredProps) => (
+  <div role="img" aria-label="Stars per project chart">
     <Pie
       data={{
         labels: data.map((item) => item.name),
-        datasets: [
-          {
-            label: " Stars",
-            data: data.map((item) => item.stars),
-          },
-        ],
+        datasets: [{ label: " Stars", data: data.map((item) => item.stars) }],
       }}
     />
-  );
-};
+  </div>
+);
 
 export default Starred;

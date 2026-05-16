@@ -1,46 +1,32 @@
-import React from "react";
 import { Bar } from "react-chartjs-2";
-import "chart.js/auto";
 
-type TopicsData = {
+type TopicsProps = {
   data: string[];
 };
 
-type ChartData = {
-  topic: string;
-  uses: number;
-};
-
-const Topics: React.FC<TopicsData> = ({ data }) => {
-  const chartData: ChartData[] = [];
-  const filteredData: string[] = [...new Set(data)];
-
-  filteredData.forEach((item) => {
-    chartData.push({
-      topic: item,
-      uses: data.reduce((acc, language) => (language === item ? acc + 1 : acc), 0),
-    });
-  });
+const Topics = ({ data }: TopicsProps) => {
+  const unique = [...new Set(data)];
+  const chartData = unique.map((topic) => ({
+    topic,
+    uses: data.reduce((acc, item) => (item === topic ? acc + 1 : acc), 0),
+  }));
 
   return (
-    <Bar
-      data={{
-        labels: chartData.map((data) => data.topic),
-        datasets: [
-          {
-            label: " Uses",
-            data: chartData.map((data) => data.uses),
+    <div role="img" aria-label="Most used topics chart">
+      <Bar
+        data={{
+          labels: chartData.map((item) => item.topic),
+          datasets: [{ label: " Uses", data: chartData.map((item) => item.uses) }],
+        }}
+        options={{
+          scales: {
+            x: {
+              display: false,
+            },
           },
-        ],
-      }}
-      options={{
-        scales: {
-          x: {
-            display: false,
-          },
-        },
-      }}
-    />
+        }}
+      />
+    </div>
   );
 };
 
