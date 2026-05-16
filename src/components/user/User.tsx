@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Briefcase, MapPin, CalendarDays, Twitter, AtSign, Building2 } from "lucide-react";
+import { Briefcase, MapPin, CalendarDays, AtSign, Building2 } from "lucide-react";
+import { TwitterIcon } from "../ui/icons/TwitterIcon";
 import { useFetchData } from "../../hooks/useFetchData";
 import { githubApi } from "../../services/github";
 import type { GitHubUser } from "../../types/github";
@@ -69,7 +70,7 @@ const User = () => {
             )}
             {data.twitter_username && (
               <li className="text-fg-muted flex items-center gap-1.5 p-2.5">
-                <Twitter size={16} aria-hidden="true" />
+                <TwitterIcon size={16} aria-hidden="true" />
                 {data.twitter_username}
               </li>
             )}
