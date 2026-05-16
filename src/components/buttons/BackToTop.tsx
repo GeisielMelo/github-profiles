@@ -1,27 +1,14 @@
-import NavigationIcon from "@mui/icons-material/Navigation";
+import { ArrowUp } from "lucide-react";
 
-const ButtonBackToTop: React.FC = () => {
-  return (
-    <button
-      style={{
-        position: "fixed",
-        bottom: "10px",
-        right: "20px",
-        background: "none",
-        color: "rgb(36, 41, 46)",
-        cursor: "pointer",
-        border: "1px solid",
-        borderRadius: "50%",
-        boxShadow: "rgba(2, 12, 27, 0.7) 0px 2px 5px",
-        width: "26px",
-        height: "26px",
-        textAlign: "center",
-      }}
-      onClick={() => (window.location.href = "#")}
-    >
-      <NavigationIcon fontSize="small" />
-    </button>
-  );
-};
+const ButtonBackToTop = () => (
+  <button
+    type="button"
+    aria-label="Back to top"
+    onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+    className="border-surface text-surface hover:bg-fg-muted shadow-card fixed right-5 bottom-2.5 flex h-7 w-7 items-center justify-center rounded-full border bg-white transition-colors"
+  >
+    <ArrowUp size={14} aria-hidden="true" />
+  </button>
+);
 
 export default ButtonBackToTop;
