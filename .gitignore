@@ -1,10 +1,6 @@
-# TypeScript build artifacts at repo root
-/vite.config.js
-/vite.config.d.ts
-/vitest.config.js
-/vitest.config.d.ts
-/eslint.config.d.ts
+# TypeScript build artifacts
 *.tsbuildinfo
+next-env.d.ts.bak
 
 # Logs
 logs
