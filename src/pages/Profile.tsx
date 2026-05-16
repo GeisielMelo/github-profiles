@@ -10,8 +10,8 @@ const Profile: React.FC = () => {
       <User />
       <Charts />
       <Repositories />
-      <Footer/>
-      <ButtonBackToTop/>
+      <Footer />
+      <ButtonBackToTop />
     </>
   );
 };

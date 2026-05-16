@@ -17,8 +17,10 @@ export const StyledSection = styled.section`
     padding: 10px 20px;
     box-shadow: rgba(2, 12, 27, 0.7) 0px 1px 5px;
     border-radius: 0.5em;
-    transition: box-shadow 0.2s ease-in-out, color 0.3s ease-in-out;
-    &:hover{
+    transition:
+      box-shadow 0.2s ease-in-out,
+      color 0.3s ease-in-out;
+    &:hover {
       box-shadow: rgba(0, 102, 255, 0.7) 0px 1px 5px;
       color: rgba(0, 102, 255, 0.7);
     }
@@ -47,7 +49,7 @@ export const Container = styled.div`
     margin-top: 30px;
     margin-bottom: 10px;
     font-size: 14px;
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
   }
 
   .card {
@@ -95,9 +97,9 @@ export const Container = styled.div`
     font-family: "Noto Sans", sans-serif;
     span {
       display: flex;
-      align-items:center;
+      align-items: center;
       justify-content: center;
-      gap:5px;
+      gap: 5px;
     }
   }
 `;

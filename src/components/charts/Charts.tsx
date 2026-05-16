@@ -42,9 +42,7 @@ const Charts: React.FC = () => {
     element.topics.forEach((item) => topics.push(item));
 
     // Get Languages
-    element.language
-      ? languages.push(element.language)
-      : languages.push("Other");
+    element.language ? languages.push(element.language) : languages.push("Other");
 
     // Get Starred Projects
     if (element.stargazers_count != 0) {
@@ -61,7 +59,6 @@ const Charts: React.FC = () => {
         <ChartsSkeleton />
       ) : (
         <div className="charts">
-
           <div className="top">
             <div className="small">
               <h1>Most Used Languages</h1>

@@ -9,23 +9,23 @@ type LanguagesData = {
 type ChartData = {
   language: string;
   uses: number;
-}
+};
 
 const Languages: React.FC<LanguagesData> = ({ data }) => {
-  const chartData:ChartData[] = []
+  const chartData: ChartData[] = [];
   const filteredData: string[] = [...new Set(data)];
 
-  filteredData.forEach(item => {
+  filteredData.forEach((item) => {
     chartData.push({
       language: item,
       uses: data.reduce((acc, language) => (language === item ? acc + 1 : acc), 0),
-    })
-  }); 
+    });
+  });
 
   return (
     <Doughnut
       data={{
-        labels: chartData.map((data) => data.language ),
+        labels: chartData.map((data) => data.language),
         datasets: [
           {
             label: " Uses",

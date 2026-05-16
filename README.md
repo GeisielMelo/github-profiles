@@ -13,7 +13,7 @@
 
 ## Deploy
 
-[Click here](https://profile-visualizer.vercel.app) and search for your profile! 
+[Click here](https://profile-visualizer.vercel.app) and search for your profile!
 
 ## Features
 

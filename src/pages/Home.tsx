@@ -32,7 +32,7 @@ const Home: React.FC = () => {
               value={user}
               onChange={(e) => setUser(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder='Github Username'
+              placeholder="Github Username"
             />
             <button onClick={() => handleSubmit()}>
               <SearchIcon />

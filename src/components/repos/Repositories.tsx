@@ -31,11 +31,11 @@ const Repositories: React.FC = () => {
     return;
   }
 
-  const handleDeployUrl = (url:string) => {
-    const pattern = /^(http:\/\/|https:\/\/|ftp:\/\/)/
-    if (pattern.test(url)) return window.open(url, "_blank")
-    else return window.open('https://' + url, "_blank")
-  }
+  const handleDeployUrl = (url: string) => {
+    const pattern = /^(http:\/\/|https:\/\/|ftp:\/\/)/;
+    if (pattern.test(url)) return window.open(url, "_blank");
+    else return window.open("https://" + url, "_blank");
+  };
 
   return (
     <StyledSection>
@@ -51,15 +51,11 @@ const Repositories: React.FC = () => {
                     <h1>{repo.name}</h1>
                     <div className="card-buttons">
                       {repo.homepage && (
-                        <button
-                          onClick={() => handleDeployUrl(repo.homepage)}
-                        >
+                        <button onClick={() => handleDeployUrl(repo.homepage)}>
                           <LaunchIcon />
                         </button>
                       )}
-                      <button
-                        onClick={() => window.open(repo.html_url, "_blank")}
-                      >
+                      <button onClick={() => window.open(repo.html_url, "_blank")}>
                         <GitHubIcon />
                       </button>
                     </div>
@@ -73,17 +69,14 @@ const Repositories: React.FC = () => {
                     </span>
                   </div>
                 </div>
-              )
+              ),
           )}
         </Container>
       )}
       {!loading && (
         <>
           {maxCards < data.length ? (
-            <button
-              className="card-btn"
-              onClick={() => setMaxCards(maxCards + 3)}
-            >
+            <button className="card-btn" onClick={() => setMaxCards(maxCards + 3)}>
               See More
             </button>
           ) : (

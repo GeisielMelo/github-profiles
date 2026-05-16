@@ -9,7 +9,8 @@ export const StyledFooter = styled.div`
   width: 100%;
   background-color: rgb(26, 30, 34);
 
-  a,span {
+  a,
+  span {
     margin: 5px 20px;
     font-size: 14px;
     font-family: "Inter", sans-serif;

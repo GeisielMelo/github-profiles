@@ -13,7 +13,7 @@ const ChartsSkeleton: React.FC = () => {
           <Skeleton height={400} />
         </div>
       </div>
-      
+
       <div className="bottom">
         <Skeleton height={400} />
       </div>
