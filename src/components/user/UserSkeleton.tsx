@@ -1,27 +1,17 @@
-import Skeleton from "react-loading-skeleton";
-import "react-loading-skeleton/dist/skeleton.css";
-import { StyledUserSkeleton } from "../../styles/StyledUserSkeleton";
+import { Skeleton } from "../ui/Skeleton";
 
-const UserSkeleton: React.FC = () => {
-  return (
-    <StyledUserSkeleton>
-      <div className="skeleton-image">
-        <Skeleton circle height={150} />
-      </div>
-      <div className="skeleton-info">
-        <Skeleton height={60} />
-      </div>
-      <div className="skeleton-info">
-        <Skeleton height={60} />
-      </div>
-      <div className="skeleton-info">
-        <Skeleton height={60} />
-      </div>
-      <div className="skeleton-info">
-        <Skeleton height={60} />
-      </div>
-    </StyledUserSkeleton>
-  );
-};
+const UserSkeleton = () => (
+  <div className="flex w-full max-w-[500px] flex-col items-center justify-center p-1.5">
+    <Skeleton
+      circle
+      aria-label="Loading avatar"
+      className="mb-6 h-[150px] w-[150px]"
+    />
+    <Skeleton aria-label="Loading name" className="my-2.5 h-[60px] w-full" />
+    <Skeleton aria-label="Loading info" className="my-2.5 h-[60px] w-full" />
+    <Skeleton aria-label="Loading info" className="my-2.5 h-[60px] w-full" />
+    <Skeleton aria-label="Loading info" className="my-2.5 h-[60px] w-full" />
+  </div>
+);
 
 export default UserSkeleton;
