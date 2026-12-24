@@ -9,7 +9,8 @@ const AppRoutes = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path={"/" || "*"} element={<Home />} />
+        <Route path={"/"} element={<Home />} />
+        <Route path={"*"} element={<Home />} />
         <Route path={"/403"} element={<Forbidden />} />
         <Route path={"/404"} element={<NotFound />} />
         <Route path={`/:user`} element={<Profile />} />
