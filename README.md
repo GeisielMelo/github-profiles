@@ -21,7 +21,7 @@
 | Home    | Search with suggestions as you type, the most followed developers, popular repositories updated this week and a few suggested profiles                                                     |
 | Profile | The user's README, a grade with the totals behind it, a year of contributions with streaks and busiest weekdays, charts, pinned repositories, recent activity, organizations and followers |
 
-At the end of a profile, you can filter the repository list by language and type, and sort it by stars, forks or date.
+At the end of a profile, you can filter the repository list by language and type, and sort it by stars, forks or date. Each profile has its own address, such as [/octocat](https://github-profiles-xi.vercel.app/octocat), so you can share it.
 
 ## How it works
 
