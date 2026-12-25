@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import appIcon from "@/app/icon.svg";
 import { GithubIcon } from "@/components/ui/icons/GithubIcon";
 import { ThemeSwitch } from "@/components/ui/ThemeSwitch";
 import { HeaderSearch } from "./HeaderSearch";
@@ -10,7 +12,7 @@ export function Header() {
     <header className="border-border bg-bg sticky top-0 z-40 border-b">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-6 py-3">
         <Link href="/" className="flex shrink-0 items-center gap-2">
-          <GithubIcon size={18} />
+          <Image src={appIcon} alt="" width={24} height={24} unoptimized />
           <span className="font-semibold tracking-tight">{siteName}</span>
         </Link>
         <div className="ml-auto">
