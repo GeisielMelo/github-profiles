@@ -1,27 +1,28 @@
-import NavigationIcon from "@mui/icons-material/Navigation";
+"use client";
 
-const ButtonBackToTop: React.FC = () => {
+import { ArrowUp } from "lucide-react";
+import { useEffect, useState } from "react";
+
+export function BackToTop() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 400);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  if (!visible) return null;
+
   return (
     <button
-      style={{
-        position: "fixed",
-        bottom: "10px",
-        right: "20px",
-        background: "none",
-        color: "rgb(36, 41, 46)",
-        cursor: "pointer",
-        border: "1px solid",
-        borderRadius: "50%",
-        boxShadow: "rgba(2, 12, 27, 0.7) 0px 2px 5px",
-        width: "26px",
-        height: "26px",
-        textAlign: "center",
-      }}
-      onClick={() => (window.location.href = "#")}
+      type="button"
+      aria-label="Back to top"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      className="border-border bg-surface text-fg-muted hover:text-fg hover:border-border-strong fixed right-5 bottom-5 z-30 flex h-9 w-9 items-center justify-center rounded-md border shadow-[var(--shadow-card)] transition-colors"
     >
-      <NavigationIcon fontSize="small" />
+      <ArrowUp size={16} aria-hidden="true" />
     </button>
   );
-};
-
-export default ButtonBackToTop;
+}

@@ -1,3 +1,7 @@
+# TypeScript build artifacts
+*.tsbuildinfo
+next-env.d.ts.bak
+
 # Logs
 logs
 *.log
@@ -125,3 +129,29 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# AI tools
+AGENTS.md
+AGENTS.override.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+.agents/
+.claude/
+.codex/
+.gemini/
+.cursor/
+.cursorrules
+.cursorignore
+.windsurf/
+.windsurfrules
+.clinerules
+.roo/
+.continue/
+.kiro/
+.junie/
+.aider*
+.mcp.json
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
