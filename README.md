@@ -25,7 +25,7 @@ At the end of a profile, you can filter the repository list by language and type
 
 ## How it works
 
-The server asks GitHub for the data and sends the finished page, so the access token never reaches the browser. Profile and home page data is reused for 5 minutes to 1 hour, depending on what it is. Repeat visits then use up less of GitHub's request limit.
+The server asks GitHub for the data and sends the finished page, so the access token never reaches the browser. Profile and home page data is reused for 5 minutes to 1 hour, depending on what it is, so repeat visits use less of GitHub's request limit.
 
 The grade goes from S (best) to C. Stars count the most, followed by pull requests and then commits. Issues, reviews, followers and repositories contributed to count less.
 
